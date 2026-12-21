@@ -51,4 +51,24 @@ export const COPY = {
   },
 } as const;
 
-export type DemoCopy = (typeof COPY)[keyof typeof COPY];
+export const STYLE_COPY_KO = {
+  ...COPY.ko,
+  eyebrow: (brand: string) => `${brand} 시작하기`,
+  headline: "우리 브랜드에 맞는 화면을 만들어 보세요",
+  lead: "색과 글꼴을 한 번 정하면 버튼부터 소개 페이지까지 같은 모습으로 만들 수 있어요.",
+  ctaPrimary: "무료로 시작하기",
+  ctaGhost: "데모 신청하기",
+  featuresTitle: "한 번 정한 디자인을 팀과 함께 써요",
+  cards: [
+    ["같은 디자인으로 시작해요", "색과 글꼴을 바꾸면 안내서와 예시 화면에 함께 반영돼요."],
+    ["글자가 잘 보이는지 확인해요", "글자와 배경의 색 차이가 충분한지 확인할 수 있어요."],
+    ["브랜드에 맞게 조절해요", "화면 구성을 고르고 모서리와 움직임을 조절해 보세요."],
+  ],
+  formTitle: "우리 팀에 맞는 화면을 확인해 보세요",
+  formLead: "신청하시면 업무용 이메일로 안내해 드려요.",
+  formSubmit: "데모 신청하기",
+  footTagline: "한결같은 디자인을 만들어요.",
+  fine: (brand: string) => `© ${brand}`,
+} as const;
+
+export type DemoCopy = (typeof COPY)[keyof typeof COPY] | typeof STYLE_COPY_KO;

@@ -197,6 +197,8 @@ export interface MotionOverrideMeta {
 }
 
 export interface TokensMeta {
+  style?: string;
+  productName?: string;
   generatedAt: string;
   recipe: string;
   toneVector: Record<string, number>;
@@ -223,7 +225,7 @@ export interface TokensMeta {
    */
   locales?: string[];
   /**
-   * Recipe-declared layout skeleton. Meta is excluded from the intent hash;
+   * Pack-selected or recipe-declared layout skeleton. Meta is excluded from the intent hash;
    * absent resolves to the standard demo skeleton for backward compatibility.
    */
   skeleton?: "standard" | "editorial" | "spec-sheet" | "briefing" | "collage" | "mosaic" | "poster" | "journal" | "story";

@@ -1,0 +1,157 @@
+{
+  "id": "neo-brutal",
+  "version": "1.0.0",
+  "name": "Neo Brutalism",
+  "name_ko": "네오 브루털리즘",
+  "summary": "Pair solid strokes with a hard offset shadow on actions.",
+  "evidence": "secondary",
+  "sources": [
+    {
+      "kind": "url",
+      "ref": "https://www.nngroup.com/articles/neobrutalism/",
+      "label": "NN/g on neobrutalism"
+    },
+    {
+      "kind": "url",
+      "ref": "https://trends.daisyui.com/trend/neubrutalism/",
+      "label": "Neubrutalism examples"
+    }
+  ],
+  "principles": [
+    {
+      "id": "N1",
+      "rule": "Outline flat panels with solid ink.",
+      "question": "Do frames stay distinct from the page?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "N2",
+      "rule": "Offset a crisp action shadow and move toward it on press.",
+      "question": "Does the action read as raised without blur?",
+      "evidence": "secondary"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 4,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 2,
+      "max": 5,
+      "default": 3
+    },
+    "actionBorderPx": {
+      "min": 3,
+      "max": 5,
+      "default": 4
+    },
+    "shadowOffsetPx": {
+      "min": 4,
+      "max": 6,
+      "default": 6
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 3,
+      "max": 4,
+      "default": 3.75
+    },
+    "maxFamilies": 2,
+    "headline": "sans",
+    "body": "sans"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Framed blocks",
+    "alignment": "Strong edges",
+    "skeletons": [
+      "poster",
+      "collage"
+    ]
+  },
+  "checks": [
+    {
+      "id": "frame",
+      "principle": "N1",
+      "metric": "computedStyle.borderWidthMin",
+      "roles": [
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 2,
+        "max": 5
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "action-stroke",
+      "principle": "N2",
+      "metric": "computedStyle.borderWidthMin",
+      "roles": [
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 3,
+        "max": 5
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "hard-shadow",
+      "principle": "N2",
+      "metric": "computedStyle.shadowBlur",
+      "roles": [
+        "primary",
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 0,
+        "max": 0
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "offset",
+      "principle": "N2",
+      "metric": "computedStyle.shadowOffset",
+      "roles": [
+        "primary",
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 4,
+        "max": 6
+      },
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Check foreground contrast on saturated fills and preserve a separate focus ring. Respect reduced motion."
+  ],
+  "surfaceColors": {
+    "evidence": "convention",
+    "values": {
+      "canvas": "#ffdb22",
+      "ink": "#151515",
+      "stripe": "#82eac5",
+      "alternate": "#ff96c9",
+      "paper": "#ffffff"
+    }
+  }
+}

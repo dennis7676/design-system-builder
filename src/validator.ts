@@ -5,6 +5,8 @@
  * completeness, motion-reduce presence) live in manifest.ts / generators — this
  * module covers the tokens.json-only gates.
  */
+import { findStyle } from "./style-packs.js";
+import { styleViolations } from "./style-tokens.js";
 import { createHash } from "node:crypto";
 import {
   type TokensDocument,
@@ -193,6 +195,11 @@ export function validateTokens(doc: TokensDocument): ValidationResult {
   // 2. orphan tokens — only primitives. semantic/component leaves are the public
   //    API consumed directly by surfaces (styleguide/DESIGN.md), so "unreferenced
   //    by another token" is expected for them, not an orphan.
+  // Styled typography can displace an alias while the video adapter still
+  // exports the original primitive. Only count paths pinned by that contract.
+  if (doc.meta.style && isVideoContractRecipe(doc.meta.recipe)) {
+    for (const path of VIDEO_CONTRACT[doc.meta.recipe]) referenced.add(path);
+  }
   for (const [path, leaf] of leaves) {
     if (!path.startsWith("primitive.")) continue;
     if (leaf.$class?.startsWith("target-only:")) continue;
@@ -209,6 +216,13 @@ export function validateTokens(doc: TokensDocument): ValidationResult {
   checkTextureOverlay(doc, leaves, findings);
   checkGlassSurface(doc, leaves, findings);
   checkMotifInkFloor(leaves, findings);
+  if (doc.meta.style !== undefined) {
+    const pack = findStyle(doc.meta.style);
+    for (const path of pack ? styleViolations(pack, doc, leaves) : ["meta.style"]) {
+      findings.push({ severity: "error", code: "style-token-constraint", path,
+        message: `Check ${path} against the ${doc.meta.style} pack and any explicit overrides.` });
+    }
+  }
 
   // 4. G-trace coverage
   checkTraceCoverage(doc, leaves, findings);

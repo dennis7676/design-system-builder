@@ -183,6 +183,21 @@ describe("MCP stdio server", () => {
     expect(result.motifs).toEqual(expect.any(Array));
   }, requestTimeoutMs);
 
+  it("honors style selection and conflicts through existing build and suggest tools", async () => {
+    const brand = { ...JSON.parse(readFileSync(join(root, "golden/sample.brand.json"), "utf8")), style: "swiss" };
+    const suggestion = jsonToolResult<{ok: boolean; conflicts: unknown[]}>(await callTool("dsb_suggest", { brand }));
+    expect(suggestion.ok).toBe(true);
+    expect(suggestion.conflicts).toEqual([]);
+    const built = jsonToolResult<{tokens: TokensDocument}>(await callTool("dsb_build", { brand, confirm: true }));
+    expect(built.tokens.meta.style).toBe("swiss");
+    for (const tool of ["dsb_build", "dsb_suggest"]) {
+      const args = { brand: { ...brand, style: "swiss+neo-brutal" }, ...(tool === "dsb_build" ? {confirm:true} : {}) };
+      const result = jsonToolResult<{ok:boolean; conflicts: {code:string}[]}>(await callTool(tool, args));
+      expect(result.ok).toBe(false);
+      expect(result.conflicts.map(c=>c.code)).toContain("style-composition-forbidden");
+    }
+  }, requestTimeoutMs);
+
   it("builds the golden brand with the same tokenHash as the CLI path", async () => {
     const cli = await runCli(["src/cli.ts", "build", "golden/sample.brand.json", "--confirm"]);
     expect(cli.code, cli.stderr).toBe(0);

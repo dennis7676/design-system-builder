@@ -57,6 +57,7 @@ export const EDGE_MENU = [
 
 export function suggestEdges(brand: BrandJson, recipe: Recipe): readonly EdgeSuggestion[] {
   const context = edgeContext(brand, recipe);
+  if (brand.style === "bauhaus") return [];
   return EDGE_MENU
     .filter((entry) => entry.fits(context))
     .map((entry) => ({

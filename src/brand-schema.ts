@@ -105,6 +105,8 @@ export interface BrandJson {
   /** Explicit overrides; ≤3 axes, each value within OVERRIDE_RANGES. */
   readonly overrides?: BrandOverrides;
   /** Expression dial for applied-surface layout amplitude. Absent ⇒ "balanced". */
+  readonly style?: string;
+  readonly acceptStylePalette?: string;
   readonly expression?: ExpressionTier;
   /** Opt-in high-personality edges. Absent/[] keeps the build byte-identical. */
   readonly edges?: readonly string[];
@@ -171,6 +173,13 @@ export function validateBrand(brand: unknown): BrandFieldError[] {
     if (b.branding.recipe_override !== undefined && typeof b.branding.recipe_override !== "string") {
       errors.push({ path: "branding.recipe_override", message: "must be a string" });
     }
+  }
+  // Arrays and compound ids reach selection for the dedicated composition conflict.
+  if (b.style !== undefined && typeof b.style !== "string" && !Array.isArray(b.style)) {
+    errors.push({ path: "style", message: "expected a pack id" });
+  }
+  if (b.acceptStylePalette !== undefined && typeof b.acceptStylePalette !== "string") {
+    errors.push({ path: "acceptStylePalette", message: "expected the accepted pack id" });
   }
   if (b.expression !== undefined && !EXPRESSION_TIERS.includes(b.expression as ExpressionTier)) {
     errors.push({ path: "expression", message: `must be one of ${EXPRESSION_TIERS.join("|")}` });

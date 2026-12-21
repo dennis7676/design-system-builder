@@ -1,0 +1,179 @@
+{
+  "id": "bauhaus",
+  "version": "1.0.0",
+  "name": "Bauhaus",
+  "name_ko": "바우하우스",
+  "summary": "Balance primary circles and squares against a flat neutral ground.",
+  "evidence": "secondary",
+  "sources": [
+    {
+      "kind": "url",
+      "ref": "https://trends.daisyui.com/trend/bauhaus/",
+      "label": "Bauhaus design"
+    },
+    {
+      "kind": "url",
+      "ref": "https://www.sitepoint.com/nailing-detail-bauhaus-design/",
+      "label": "Bauhaus details"
+    }
+  ],
+  "principles": [
+    {
+      "id": "B1",
+      "rule": "Use red, blue and yellow shapes on a neutral field.",
+      "question": "Are the circle and square balanced without symmetry?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "B2",
+      "rule": "Keep panels flat with square edges and no gradients or shadows.",
+      "question": "Is hierarchy clear without depth?",
+      "evidence": "convention"
+    },
+    {
+      "id": "B3",
+      "rule": "Set geometric sans type and move along grid axes.",
+      "question": "Do type and motion reinforce the grid?",
+      "evidence": "convention"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "shadowOffsetPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 3,
+      "max": 4,
+      "default": 3.5
+    },
+    "maxFamilies": 2,
+    "headline": "sans",
+    "body": "sans"
+  },
+  "palettePolicy": "constrain",
+  "layout": {
+    "grid": "Asymmetric geometric planes",
+    "alignment": "Orthogonal axes",
+    "skeletons": [
+      "poster",
+      "spec-sheet"
+    ]
+  },
+  "checks": [
+    {
+      "id": "no-shadow",
+      "principle": "B2",
+      "metric": "computedStyle.boxShadow",
+      "roles": [
+        "panel",
+        "primary"
+      ],
+      "op": "oneOf",
+      "threshold": [
+        "none"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "square",
+      "principle": "B2",
+      "metric": "computedStyle.borderRadiusMax",
+      "roles": [
+        "panel",
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 0,
+        "max": 0
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "flat-fill",
+      "principle": "B2",
+      "metric": "computedStyle.backgroundImage",
+      "roles": [
+        "panel",
+        "primary"
+      ],
+      "op": "oneOf",
+      "threshold": [
+        "none"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "sans",
+      "principle": "B3",
+      "metric": "computedStyle.fontFamily",
+      "roles": [
+        "title"
+      ],
+      "op": "family",
+      "threshold": [
+        "sans-serif"
+      ],
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Keep text off decorative yellow shapes and pair color cues with labels."
+  ],
+  "palette": {
+    "evidence": "convention",
+    "white": "oklch(1 0 0)",
+    "paper": "oklch(0.94 0 0)",
+    "gray": "oklch(0.43 0 0)",
+    "black": "oklch(0.15 0 0)",
+    "red": "oklch(0.51 0.19 28)",
+    "blue": "oklch(0.39 0.16 262)",
+    "yellow": "oklch(0.87 0.16 94)",
+    "ranges": {
+      "neutralMaxChroma": 0.015,
+      "primaryMinChroma": 0.1,
+      "hues": [
+        [
+          15,
+          35
+        ],
+        [
+          80,
+          105
+        ],
+        [
+          245,
+          275
+        ]
+      ]
+    }
+  }
+}

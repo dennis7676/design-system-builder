@@ -8,6 +8,7 @@
  * this module only reads them. Distance ties break by declared RECIPE_ORDER.
  */
 
+import { styleConflicts } from "./style-packs.js";
 import { readFileSync, readdirSync } from "node:fs";
 import { TONE_AXES, type BrandJson, type ToneVector } from "./brand-schema.js";
 import { validateEdgeFitness } from "./edge-point.js";
@@ -216,6 +217,7 @@ export function selectRecipe(brand: BrandJson, recipes: readonly Recipe[]): Reci
     });
   }
   conflicts.push(...validateOverrides(brand));
+  conflicts.push(...styleConflicts(brand, chosen));
   conflicts.push(...validateEdgeFitness(brand, chosen));
   conflicts.push(...validateMotifFitness(brand, chosen));
 

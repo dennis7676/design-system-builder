@@ -1,0 +1,248 @@
+{
+  "id": "swiss",
+  "version": "1.0.0",
+  "name": "Swiss Grid",
+  "name_ko": "스위스 그리드",
+  "summary": "Align a modular grid to a shared left edge and leave asymmetric space.",
+  "evidence": "secondary",
+  "sources": [
+    {
+      "kind": "url",
+      "ref": "https://openlab.citytech.cuny.edu/langecomd3504fa2019/files/2018/10/MullerBrockmann_Grid_Des-Phil.pdf",
+      "label": "Muller-Brockmann, Grid and Design Philosophy"
+    },
+    {
+      "kind": "url",
+      "ref": "https://www.justinmind.com/blog/swiss-style-web-design-everything-you-need-to-know/",
+      "label": "Swiss style in web design"
+    }
+  ],
+  "principles": [
+    {
+      "id": "S1",
+      "rule": "Use repeatable modules for text and media.",
+      "question": "Can the same column lines locate both text and images?",
+      "evidence": "primary"
+    },
+    {
+      "id": "S2",
+      "rule": "Align the title, lead and action within each group.",
+      "question": "Do their left edges coincide?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "S3",
+      "rule": "Align copy left. Reserve centering for isolated confirmation screens.",
+      "question": "Is this a single-message exception?",
+      "evidence": "convention"
+    },
+    {
+      "id": "S4",
+      "rule": "Use only size and weight to signal type hierarchy.",
+      "question": "Can the hierarchy survive removal of color and decoration?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "S5",
+      "rule": "Keep asymmetric whitespace beside the content.",
+      "question": "Does the remaining space clarify the reading order?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "S6",
+      "rule": "Use one sans family and reserve monospace for labels.",
+      "question": "Are fallbacks part of the same stack?",
+      "evidence": "convention"
+    },
+    {
+      "id": "S7",
+      "rule": "Consider baseline multiples for spacing.",
+      "question": "Would a baseline multiple improve this rhythm?",
+      "evidence": "hypothesis"
+    },
+    {
+      "id": "KO",
+      "rule": "Keep Korean words intact in body copy.",
+      "question": "Do long Korean words wrap without clipping?",
+      "evidence": "convention"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "shadowOffsetPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 3,
+      "max": 4,
+      "default": 4
+    },
+    "maxFamilies": 2,
+    "headline": "sans",
+    "body": "sans"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Modular columns with an open outer track",
+    "alignment": "Left, within each group",
+    "skeletons": [
+      "spec-sheet",
+      "briefing"
+    ]
+  },
+  "checks": [
+    {
+      "id": "modules",
+      "principle": "S1",
+      "metric": "computedStyle.gridColumns",
+      "roles": [
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 2,
+        "max": 100
+      },
+      "evidence": "convention",
+      "narrow": {
+        "below": 768,
+        "min": 1
+      }
+    },
+    {
+      "id": "left-edge",
+      "principle": "S2",
+      "metric": "rect.left",
+      "roles": [
+        "title",
+        "body",
+        "primary"
+      ],
+      "op": "spread",
+      "threshold": {
+        "min": 0,
+        "max": 1
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "left-align",
+      "principle": "S3",
+      "metric": "computedStyle.textAlign",
+      "roles": [
+        "title",
+        "body"
+      ],
+      "op": "oneOf",
+      "threshold": [
+        "left",
+        "start"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "hierarchy",
+      "principle": "S4",
+      "metric": "computedStyle.fontSize",
+      "roles": [
+        "title",
+        "body"
+      ],
+      "op": "ratio",
+      "threshold": {
+        "min": 3,
+        "max": 4
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "ko-wrap",
+      "principle": "KO",
+      "metric": "computedStyle.wordBreak",
+      "roles": [
+        "body"
+      ],
+      "op": "oneOf",
+      "threshold": [
+        "keep-all"
+      ],
+      "evidence": "convention",
+      "langPrefix": "ko"
+    },
+    {
+      "id": "whitespace",
+      "principle": "S5",
+      "metric": "rect.width",
+      "roles": [
+        "panel",
+        "title",
+        "body",
+        "primary"
+      ],
+      "op": "emptyFraction",
+      "threshold": {
+        "min": 0.166,
+        "max": 0.334
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "sans",
+      "principle": "S6",
+      "metric": "computedStyle.fontFamily",
+      "roles": [
+        "title",
+        "body"
+      ],
+      "op": "family",
+      "threshold": [
+        "sans-serif"
+      ],
+      "evidence": "convention",
+      "sameFamily": true
+    },
+    {
+      "id": "mono-label",
+      "principle": "S6",
+      "metric": "computedStyle.fontFamily",
+      "roles": [
+        "label"
+      ],
+      "op": "family",
+      "threshold": [
+        "monospace"
+      ],
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Keep reading order in the DOM. Allow long strings to break at narrow widths."
+  ]
+}

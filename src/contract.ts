@@ -1,3 +1,4 @@
+import { getStyle, type StylePack } from "./style-packs.js";
 import { EXPRESSION_TIERS } from "./brand-schema.js";
 import {
   COMPONENT_P1_REGISTRY,
@@ -61,6 +62,7 @@ export const GATE_CATALOG = {
   "glass-contrast-unparseable": "Glass contrast colors must parse.",
   "glass-contrast-collapse": "Glass foreground luminance cannot collapse inside the reachable background interval.",
   "glass-contrast-fail": "Glass worst-case interval contrast meets role floors.",
+  "style-token-constraint": "The selected style bounds geometry, palette and typography.",
   "motif-ink-floor": "Motif ink stays visible against the hero-panel background at the non-text floor.",
   "contrast-unresolved": "Every contrastPair foreground and background resolves to a color.",
   "contrast-unparseable": "Every contrastPair color can be parsed for WCAG math.",
@@ -78,6 +80,7 @@ export const GATE_CATALOG = {
 export type GateCode = keyof typeof GATE_CATALOG;
 
 export interface UsageContract {
+  readonly style?: StylePack;
   readonly contractVersion: 1;
   readonly builtFromTokenHash: string;
   readonly artifacts: readonly string[];
@@ -140,6 +143,7 @@ export function buildContract(doc: TokensDocument): UsageContract {
       skippedTypes: [...VIDEO_SKIPPED_TYPES],
       gate: "video-contract-parity",
     },
+    ...(doc.meta.style !== undefined ? { style: getStyle(doc.meta.style) } : {}),
     gates: gateEntriesFor(doc),
     accessibility: {
       minRatio: { ...MIN_RATIO },
@@ -192,6 +196,7 @@ function leafTypesFor(doc: TokensDocument): readonly string[] {
 function gateEntriesFor(doc: TokensDocument): ReadonlyArray<{ readonly code: string; readonly purpose: string }> {
   const motif = hasMotifTokens(doc);
   return Object.entries(GATE_CATALOG)
+    .filter(([code]) => doc.meta.style !== undefined || code !== "style-token-constraint")
     .filter(([code]) => motif || code !== "motif-ink-floor")
     .map(([code, purpose]) => ({ code, purpose }));
 }

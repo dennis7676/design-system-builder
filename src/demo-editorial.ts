@@ -23,7 +23,7 @@ export function generateEditorialDemo(doc: TokensDocument, tier: DemoTier, ko: b
     "<body>",
     editorialHeader(brand),
     "<main>",
-    editorialHero(brand, copy),
+    editorialHero(brand, copy, doc.meta.style === "editorial"),
     editorialFeatures(copy),
     editorialForm(copy),
     "</main>",
@@ -41,8 +41,8 @@ function editorialHeader(brand: string): string {
   return `<header data-demo-region="nav" class="masthead"><a class="brand masthead-wordmark" href="#">${brand}</a><nav class="masthead-links" aria-label="Primary">${links}</nav></header>`;
 }
 
-function editorialHero(brand: string, copy: DemoCopy): string {
-  return `<section data-demo-region="hero" class="editorial-hero"><p class="eyebrow">${copy.eyebrow(brand)}</p><h1>${htmlEscape(copy.headline)}</h1><p class="lead">${htmlEscape(copy.lead)}</p><div class="cta-row"><button class="btn btn-ghost">${htmlEscape(copy.ctaGhost)}</button></div></section>`;
+function editorialHero(brand: string, copy: DemoCopy, styled: boolean): string {
+  return `<section data-demo-region="hero" class="editorial-hero"><p class="eyebrow">${copy.eyebrow(brand)}</p><h1>${htmlEscape(copy.headline)}</h1><p class="lead">${htmlEscape(copy.lead)}</p><div class="cta-row"><button class="btn ${styled ? "btn-primary" : "btn-ghost"}">${htmlEscape(styled ? copy.ctaPrimary : copy.ctaGhost)}</button></div></section>`;
 }
 
 function editorialFeatures(copy: DemoCopy): string {

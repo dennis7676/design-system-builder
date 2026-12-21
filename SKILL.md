@@ -105,6 +105,38 @@ Ask, conversationally: **medium?** (web / app / video — pilot supports `web`),
 > human will confirm these before any token is built, so the user's chosen
 > numbers — not your interpretation — are the SSOT.
 
+### Phase 1b - Choose a style grammar (optional)
+
+After the brand personality questions, show all nine rows together with equal
+weight. Ask for one id in free text or a skip. Do not put nine choices in a
+four-option question. Keep the tone answers unchanged.
+
+| Id | Style | One-line preview |
+| --- | --- | --- |
+| `swiss` | Swiss Grid | Reserve open columns beside a large left-aligned headline. |
+| `neo-brutal` | Neo Brutalism | Frame flat blocks and offset a crisp action shadow. |
+| `hairline` | Hairline Minimal | Separate spacious panels with fine rules. |
+| `blueprint` | Blueprint | Place measurements on a fine drafting grid. |
+| `editorial` | Editorial | Pair a large serif headline with a narrow reading column. |
+| `bauhaus` | Bauhaus | Balance primary shapes on a flat neutral ground. |
+| `bento` | Bento Grid | Size tiles by priority and keep their insets consistent. |
+| `terminal` | Terminal Mono | Set titles, navigation, text and buttons in mono with tabular digits. |
+| `hairline-brutal` | Hairline Brutal | Give only primary actions thick borders and hard shadows. |
+
+Write the selected id to top-level `style`. On skip omit the field. Use
+`node dist/cli.js styles show <id>` to review the recommended layout and defaults.
+Keep the recipe choice. All ten recipes use the first skeleton in the selected
+pack. Only the published combination is available. Style uses no override slot.
+Bauhaus preserves compatible colors. Only on a palette conflict, show the
+replacement swatches and ask before adding `"acceptStylePalette": "bauhaus"`.
+Skip accent and edge choices for that pack.
+
+For rendered checks, collect a fresh four-sided snapshot with
+`page.evaluate(captureStyleSnapshot)`. Supply a second argument such as
+`{ selectorMap: { primary: ".buy" } }` when semantic selectors miss a role.
+Strict mode exits 1 on failures or zero applied checks. See
+[style packs](docs/style-packs.md) for the checks and layout mapping.
+
 ### Phase 2 — Visual (→ constraints + overrides)
 Light/dark (dark = non-normative M3), accent leaning, excluded colors, font
 feel, density, **corner radius feel** (tight ↔ rounded), **brand colour**.
@@ -232,7 +264,10 @@ motif conflict, resolve it with the user instead of forcing the build.
    | `no-recipe-satisfies-hard-constraints` | constraints/medium exclude all recipes | relax a `constraints[]` tag or change medium; re-ask Phase 4 |
    | `recipe-override-rejected` | chosen recipe fails hard constraints | pick a shown OK recipe or relax the named constraint |
    | `recipe-override-unknown` | chosen recipe key is not known | use one of the valid keys printed by the CLI |
-   | `recipe-deferred` | selected recipe has no base token tree (defensive — all 8 recipes are currently authored, so this should not fire) | if it ever fires, author the recipe's base or pick a different tone |
+   | `recipe-deferred` | selected recipe has no base token tree (defensive — all 10 recipes are currently authored, so this should not fire) | if it ever fires, author the recipe's base or pick a different tone |
+   | `style-unknown`, `style-composition-forbidden` | invalid id or combination | choose one published id or skip |
+   | `style-palette-conflict`, `style-edge-conflict` | palette consent missing or conflicting accent or edge | review the palette and conflicting choices |
+   | `style-token-constraint` | final tokens exceed pack bounds | review explicit overrides |
    | `too-many-overrides` | > 3 override axes | drop the least-important override |
    | `motif-fit-rejected` | chosen motif does not fit the selected recipe/tone | pick one of the suggested motifs or skip motif |
    | `BRAND [overrides.<axis>] unknown override axis` line | used an unsupported axis | remove it. `tone_vector.cold_warm` → use `visual.accent` hue instead |

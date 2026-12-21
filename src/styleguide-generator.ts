@@ -1,3 +1,6 @@
+import { STYLE_COPY_KO } from "./demo-copy.js";
+import { getStyle } from "./style-packs.js";
+import { styleSurface } from "./style-surfaces.js";
 import type { TokensDocument } from "./tokens-schema.js";
 import { toCssVars } from "./adapters/css-adapter.js";
 import { computeTokenHash } from "./validator.js";
@@ -163,6 +166,10 @@ class StyleguideSurfaceError extends Error {
 }
 
 export function generateStyleguide(doc: TokensDocument): string {
+  return styleSurface(doc, render(doc));
+}
+
+function render(doc: TokensDocument): string {
   const hash = computeTokenHash(doc);
   const ko = doc.meta.locales?.includes("ko") ?? false;
   const realized = toRealizedWeb(doc);
@@ -230,7 +237,12 @@ function philosophy(doc: TokensDocument, t: ChromeCopy): string {
       `<tr data-trace-row><td>${htmlEscape(item.axis)}=${htmlEscape(String(item.value))}</td><td>${htmlEscape(item.rationale)}</td><td>${htmlEscape(item.coversTokenPath.join(", "))}</td></tr>`,
     )
     .join("");
-  return section("philosophy", t.sections.philosophy, `<div class="hero-panel"><p class="eyebrow">${t.philosophyEyebrow}</p><h1>${htmlEscape(doc.meta.recipe)}</h1><p class="lead">${htmlEscape(doc.meta.philosophy.rationale)}</p><div class="tone-grid">${tone}</div></div><div class="brand-card"><strong>${t.designPrinciples}</strong><ul>${principles}</ul></div><div class="table-card"><h3>${t.decisionTrace}</h3><table><tbody>${trace}</tbody></table></div>`);
+  const pack = doc.meta.style ? getStyle(doc.meta.style) : undefined;
+  const eyebrow = pack ? htmlEscape(t === CHROME.ko ? pack.name_ko : pack.name) : t.philosophyEyebrow;
+  const action = doc.meta.style && ["bento", "hairline-brutal", "neo-brutal"].includes(doc.meta.style)
+    ? `<a class="demo-button style-action" href="#components">${t === CHROME.ko ? "버튼 예시 보기" : "View button examples"}</a>`
+    : "";
+  return section("philosophy", t.sections.philosophy, `<div class="hero-panel"><p class="eyebrow">${eyebrow}</p><h1>${htmlEscape(doc.meta.recipe)}</h1><p class="lead">${htmlEscape(doc.meta.philosophy.rationale)}</p>${action}<div class="tone-grid">${tone}</div></div><div class="brand-card"><strong>${t.designPrinciples}</strong><ul>${principles}</ul></div><div class="table-card"><h3>${t.decisionTrace}</h3><table><tbody>${trace}</tbody></table></div>`);
 }
 
 function colors(doc: TokensDocument, realized: ReadonlyMap<string, string>, ko: boolean, t: ChromeCopy): string {
@@ -624,7 +636,7 @@ function compositeBaseStyle(name: string, aliases: Readonly<Record<string, strin
 }
 
 function applications(doc: TokensDocument, ko: boolean, t: ChromeCopy): string {
-  const copy: DemoCopy = ko ? COPY.ko : COPY.en;
+  const copy: DemoCopy = ko ? (doc.meta.style ? STYLE_COPY_KO : COPY.ko) : COPY.en;
   const brand = htmlEscape(doc.meta.recipe);
   const hint = skeletonHint(doc.meta.skeleton ?? "standard");
   const cards = copy.cards;

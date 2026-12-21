@@ -25,7 +25,7 @@ export function generateSpecSheetDemo(doc: TokensDocument, tier: DemoTier, ko: b
     specHeader(brand),
     "<main>",
     specHero(brand, copy, doc),
-    specFeatures(copy),
+    specFeatures(copy, doc.meta.style === "terminal"),
     specForm(copy),
     "</main>",
     specFooter(brand, copy),
@@ -41,18 +41,22 @@ function specHeader(brand: string): string {
 }
 
 function specHero(brand: string, copy: DemoCopy, doc: TokensDocument): string {
+  const index = doc.meta.style === "terminal" ? '<span aria-hidden="true">&#x250c;&#x2500;&#x2500;</span> 001'
+    : doc.meta.style === "blueprint" ? "001 / 1:1" : "001";
   const motif = renderMotifSlot(doc, brand);
   if (motif !== null) {
-    return `<section data-demo-region="hero" class="spec-hero"><p class="spec-index">001 — ${copy.eyebrow(brand)}</p><h1>${htmlEscape(copy.headline)}</h1><p class="lead">${htmlEscape(copy.lead)}</p><div class="cta-row"><button class="btn btn-primary">${htmlEscape(copy.ctaPrimary)}</button><button class="btn btn-ghost">${htmlEscape(copy.ctaGhost)}</button></div><div class="hero-panel" aria-hidden="true">${motif}</div></section>`;
+    return `<section data-demo-region="hero" class="spec-hero"><p class="spec-index">${index} — ${copy.eyebrow(brand)}</p><h1>${htmlEscape(copy.headline)}</h1><p class="lead">${htmlEscape(copy.lead)}</p><div class="cta-row"><button class="btn btn-primary">${htmlEscape(copy.ctaPrimary)}</button><button class="btn btn-ghost">${htmlEscape(copy.ctaGhost)}</button></div><div class="hero-panel" aria-hidden="true">${motif}</div></section>`;
   }
-  return `<section data-demo-region="hero" class="spec-hero"><p class="spec-index">001 — ${copy.eyebrow(brand)}</p><h1>${htmlEscape(copy.headline)}</h1><p class="lead">${htmlEscape(copy.lead)}</p><div class="cta-row"><button class="btn btn-primary">${htmlEscape(copy.ctaPrimary)}</button><button class="btn btn-ghost">${htmlEscape(copy.ctaGhost)}</button></div></section>`;
+  return `<section data-demo-region="hero" class="spec-hero"><p class="spec-index">${index} — ${copy.eyebrow(brand)}</p><h1>${htmlEscape(copy.headline)}</h1><p class="lead">${htmlEscape(copy.lead)}</p><div class="cta-row"><button class="btn btn-primary">${htmlEscape(copy.ctaPrimary)}</button><button class="btn btn-ghost">${htmlEscape(copy.ctaGhost)}</button></div></section>`;
 }
 
-function specFeatures(copy: DemoCopy): string {
+function specFeatures(copy: DemoCopy, terminal: boolean): string {
   const rows = copy.cards
     .map(([title, body], index) => {
       const number = String(index + 1).padStart(2, "0");
-      return `<tr><td class="spec-index">${number}</td><td><h3>${htmlEscape(title)}</h3></td><td><p>${htmlEscape(body)}</p></td></tr>`;
+      const branch = index === copy.cards.length - 1 ? "&#x2514;" : "&#x251c;";
+      const prefix = terminal ? `<span aria-hidden="true">${branch}&#x2500;</span> ` : "";
+      return `<tr><td class="spec-index">${prefix}${number}</td><td><h3>${htmlEscape(title)}</h3></td><td><p>${htmlEscape(body)}</p></td></tr>`;
     })
     .join("");
   return `<section data-demo-region="features" class="spec-features features"><h2>${htmlEscape(copy.featuresTitle)}</h2><table class="spec-table"><tbody>${rows}</tbody></table></section>`;

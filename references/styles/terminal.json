@@ -1,0 +1,156 @@
+{
+  "id": "terminal",
+  "version": "1.0.0",
+  "name": "Terminal Mono",
+  "name_ko": "터미널 모노",
+  "summary": "Align labels and numbers to a monospace character grid.",
+  "evidence": "secondary",
+  "sources": [
+    {
+      "kind": "url",
+      "ref": "https://owickstrom.github.io/the-monospace-web",
+      "label": "The Monospace Web"
+    },
+    {
+      "kind": "url",
+      "ref": "https://webtui.ironclad.sh/guides/style-guide",
+      "label": "WebTUI style guide"
+    }
+  ],
+  "principles": [
+    {
+      "id": "M1",
+      "rule": "Set text and numeric columns in monospace.",
+      "question": "Do digits occupy equal cells?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "M2",
+      "rule": "Use square rules. Box drawing characters are optional decoration.",
+      "question": "Does the frame follow the character grid?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "M3",
+      "rule": "Keep keyboard focus visible.",
+      "question": "Can the page be operated from the keyboard?",
+      "evidence": "convention"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "shadowOffsetPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 2,
+      "max": 2.5,
+      "default": 2.25
+    },
+    "maxFamilies": 1,
+    "headline": "mono",
+    "body": "mono"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Character cells in ch and lh",
+    "alignment": "Column aligned",
+    "skeletons": [
+      "spec-sheet"
+    ]
+  },
+  "checks": [
+    {
+      "id": "mono",
+      "principle": "M1",
+      "metric": "computedStyle.fontFamily",
+      "roles": [
+        "title",
+        "body",
+        "label",
+        "primary",
+        "nav"
+      ],
+      "op": "family",
+      "threshold": [
+        "monospace"
+      ],
+      "evidence": "convention",
+      "requiredRoles": [
+        "title",
+        "body",
+        "primary",
+        "nav"
+      ]
+    },
+    {
+      "id": "digits",
+      "principle": "M1",
+      "metric": "computedStyle.fontVariantNumeric",
+      "roles": [
+        "label",
+        "body",
+        "primary",
+        "title"
+      ],
+      "op": "contains",
+      "threshold": [
+        "tabular-nums"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "square",
+      "principle": "M2",
+      "metric": "computedStyle.borderRadiusMax",
+      "roles": [
+        "panel",
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 0,
+        "max": 0
+      },
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Hide decorative glyphs from assistive technology. Check Korean fallback widths."
+  ],
+  "surfaceColors": {
+    "evidence": "convention",
+    "values": {
+      "canvas": "#102322",
+      "ink": "#effff4",
+      "prompt": "#7cfab4"
+    }
+  }
+}

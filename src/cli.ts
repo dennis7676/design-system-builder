@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { getStyle, needsStylePalette } from "./style-packs.js";
+import { stylesCommand } from "./styles-cli.js";
 import { existsSync, writeFileSync, mkdirSync, readFileSync, realpathSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -35,10 +37,12 @@ interface GeneratedArtifacts {
 
 function main(argv: string[]): number {
   const [cmd, ...rest] = argv;
+  if (cmd === "styles") return stylesCommand(rest);
   if (cmd === "generate") return generate(rest);
   if (cmd === "build") return build(rest);
   if (cmd !== "validate") {
-    console.error("usage: design-system-builder validate <tokens.json> [--check-manifest]");
+    console.error("usage: design-system-builder styles list | show <id> | check --pack <id> --snapshot <file> [--waivers <file>] [--mode strict|advisory]");
+    console.error("   or: design-system-builder validate <tokens.json> [--check-manifest]");
     console.error("   or: design-system-builder generate <tokens.json> [--out-dir <dir>]");
     console.error("   or: design-system-builder build <brand.json> [--recipes <dir>] [--out <tokens.json>] [--confirm]");
     return 2;
@@ -190,6 +194,10 @@ function build(argv: string[]): number {
   }
 
   const doc = buildTokens(brand, selection.recipe!);
+  if (doc.meta.style) {
+    console.error(`Style ${doc.meta.style}: applied radius and type bounds to ${doc.meta.recipe}` +
+      (needsStylePalette(getStyle(doc.meta.style), selection.recipe!) ? " and replaced the palette" : ""));
+  }
   const validation = validateTokens(doc);
   const errs = validation.findings.filter((f) => f.severity === "error");
   for (const f of validation.findings) {

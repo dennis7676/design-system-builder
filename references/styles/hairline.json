@@ -1,0 +1,125 @@
+{
+  "id": "hairline",
+  "version": "1.0.0",
+  "name": "Hairline Minimal",
+  "name_ko": "헤어라인 미니멀",
+  "summary": "Separate quiet sections with fine rules and generous spacing.",
+  "evidence": "convention",
+  "sources": [
+    {
+      "kind": "repo",
+      "ref": "src/demo-spec-sheet.ts",
+      "label": "Spec sheet dividers"
+    }
+  ],
+  "principles": [
+    {
+      "id": "H1",
+      "rule": "Separate panels with a single fine rule.",
+      "question": "Can adjacent regions be distinguished?",
+      "evidence": "convention"
+    },
+    {
+      "id": "H2",
+      "rule": "Use whitespace instead of elevation and limit accents to key actions.",
+      "question": "Are secondary regions quiet?",
+      "evidence": "convention"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 2,
+      "max": 6,
+      "default": 6
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "shadowOffsetPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 2.5,
+      "max": 3.5,
+      "default": 2.5
+    },
+    "maxFamilies": 2,
+    "headline": "sans",
+    "body": "sans"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Spacious rows",
+    "alignment": "Left",
+    "skeletons": [
+      "spec-sheet",
+      "briefing"
+    ]
+  },
+  "checks": [
+    {
+      "id": "thin-rule",
+      "principle": "H1",
+      "metric": "computedStyle.borderWidthMin",
+      "roles": [
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 1,
+        "max": 1
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "no-shadow",
+      "principle": "H2",
+      "metric": "computedStyle.boxShadow",
+      "roles": [
+        "panel"
+      ],
+      "op": "oneOf",
+      "threshold": [
+        "none"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "inset",
+      "principle": "H2",
+      "metric": "computedStyle.paddingTop",
+      "roles": [
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 20,
+        "max": 120
+      },
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Do not rely on faint dividers alone to identify controls."
+  ]
+}

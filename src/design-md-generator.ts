@@ -1,3 +1,4 @@
+import { getStyle } from "./style-packs.js";
 import type { TokensDocument } from "./tokens-schema.js";
 import { computeTokenHash } from "./validator.js";
 import { toRealizedWeb } from "./transformer.js";
@@ -35,6 +36,12 @@ export function generateDesignMd(doc: TokensDocument): string {
   const motion = motionSection(doc, realized);
   if (motion !== "") parts.push(motion);
   parts.push(components(doc, realized), relationships(doc), accessibility(doc));
+  if (doc.meta.style !== undefined) {
+    const pack = getStyle(doc.meta.style);
+    parts.push(["## 11. Style Grammar", `${pack.name} (${pack.id} v${pack.version})`,
+      ...pack.principles.map(p => `- **${p.id}** (${p.evidence}) ${p.rule} ${p.question}`),
+      ...pack.a11yNotes.map(note => `- Accessibility: ${note}`)].join("\n"));
+  }
   return `${parts.join("\n\n")}\n`;
 }
 

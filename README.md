@@ -19,7 +19,7 @@
 
 1. **인터뷰** — 대화형 질문(감정→색, Semantic Differential 5축)으로 브랜드의
    톤을 수치화한다. 결과는 `brand.json`으로 봉인되며, 여기서부터는 전부 결정적.
-2. **레시피 선택** — 5축 톤 벡터를 8개 **레시피**(검증된 디자인 패밀리)와
+2. **레시피 선택** — 5축 톤 벡터를 10개 **레시피**(검증된 디자인 패밀리)와
    매칭한다. 하드 제약 필터 → 유클리드 거리 → 최근접 선택.
 3. **빌드** — 레시피의 토큰 트리를 복제하고 사용자의 다이얼(아래)을 적용해
    `tokens.json`(intent 전용 SSOT)을 만든다.
@@ -30,13 +30,40 @@
 
 | 다이얼 | 선택지 | 효과 |
 |---|---|---|
-| **recipe** (자동 매칭) | minimal-tech · enterprise · luxury · retro · expressive · pro-emotive · warm-creator · creative-multiscale | 색·타이포·곡률·그림자·그라데이션 — 브랜드의 뼈대 |
+| **recipe** (자동 매칭) | minimal-tech · enterprise · luxury · retro · expressive · pro-emotive · warm-creator · creative-multiscale · medical-clinical · blueprint | 색·타이포·곡률·그림자·그라데이션 — 브랜드의 뼈대 |
+| **style** (선택) | 스위스 그리드 등 9종 중 하나 | 그리드, 정렬, 선, 그림자, 글자 위계를 정합니다. |
 | **expression** | `safe` · `balanced` · `bold` | 레이아웃 진폭 — 정돈된 대칭 ↔ split 히어로·비대칭 스포트라이트. 색·대비는 불변 |
 | **overrides** | radius(tighter/looser) · motion speed(snappier/calmer) | 스칼라 미세조정 (대비 안전) |
 | **locales** | `["ko"]` | 한글 대응 — 성격 정합 폰트 스택(세리프→Noto Serif KR, 고딕→Pretendard) + 어절 줄바꿈·행간 보정·한글 카피 |
 
-8 recipe × 3 tier만으로 24가지 뚜렷한 룩. 어떤 조합이든 같은 brand.json이면
-같은 바이트가 나온다.
+## 스타일 팩
+
+레시피는 브랜드의 색과 글꼴을 정합니다. 스타일 팩은 화면을 구성하는 규칙을
+정합니다. `brand.json`의 최상위에 `"style": "swiss"`를 추가하면 제목, 설명,
+주요 버튼의 왼쪽 시작선을 맞추고 12열 중 2~3열을 비웁니다. 스타일을 선택하면
+팩의 첫 번째 권장 골격을 사용합니다. 10개 레시피 모두 9개 팩과 조합할 수 있습니다.
+스타일을 생략하면 기존 결과를 유지합니다.
+
+```sh
+node dist/cli.js styles list
+node dist/cli.js styles show swiss
+node dist/cli.js styles check --pack swiss --snapshot snapshot.json --mode strict
+```
+
+스위스 그리드, 네오 브루털리즘, 헤어라인 미니멀, 블루프린트, 에디토리얼,
+바우하우스, 벤토 그리드, 터미널 모노, 헤어라인 브루털 중 하나를 고릅니다.
+두 스타일을 함께 쓰려면 결합 팩 `hairline-brutal`을 선택합니다. 바우하우스는
+허용 범위에 있는 레시피 색을 유지합니다. 범위를 벗어날 때만 교체할 색을
+검토한 후 `"acceptStylePalette": "bauhaus"`를 함께 명시합니다.
+
+브라우저에서 `page.evaluate(captureStyleSnapshot)`으로 화면을 수집합니다.
+기본 선택자가 맞지 않으면 두 번째 인자에 `{ selectorMap: { primary: ".buy" } }`를
+지정합니다. 예전 스냅샷은 네 변의 값이 필요하므로 다시 수집합니다. 엄격 모드에서는
+위반이 있거나 적용한 검사가 0건이면 종료 코드 1을 반환합니다.
+
+[스타일 팩 가이드](docs/style-packs.md)에서 권장 골격, 입력 예제, 브라우저
+스냅샷 수집법과 검사 예외를 확인할 수 있습니다. 원칙과 판정 질문은
+`DESIGN.md` 11절에, 검사 정의는 `contract.json`의 `style`에 기록됩니다.
 
 ## 무엇이 나오는가 (산출물 5종)
 

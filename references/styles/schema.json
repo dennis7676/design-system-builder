@@ -1,0 +1,755 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "version",
+    "name",
+    "name_ko",
+    "summary",
+    "evidence",
+    "sources",
+    "principles",
+    "tokenConstraints",
+    "palettePolicy",
+    "layout",
+    "checks",
+    "a11yNotes"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name_ko": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence": {
+      "enum": [
+        "primary",
+        "secondary",
+        "convention"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "ref",
+          "label"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "url",
+              "repo",
+              "convention"
+            ]
+          },
+          "ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "if": {
+          "properties": {
+            "kind": {
+              "enum": [
+                "url"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "ref": {
+              "type": "string",
+              "pattern": "^https?://[^ ]+$"
+            }
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "principles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "rule",
+          "question",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rule": {
+            "type": "string",
+            "minLength": 1
+          },
+          "question": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "enum": [
+              "primary",
+              "secondary",
+              "convention",
+              "hypothesis"
+            ]
+          }
+        }
+      },
+      "minItems": 1
+    },
+    "tokenConstraints": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "radiusPx",
+        "borderPx",
+        "actionBorderPx",
+        "shadowOffsetPx",
+        "shadowBlurPx",
+        "h1Body",
+        "displayBody",
+        "maxFamilies",
+        "headline",
+        "body"
+      ],
+      "properties": {
+        "evidence": {
+          "const": "convention"
+        },
+        "radiusPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "borderPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "actionBorderPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "shadowOffsetPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "shadowBlurPx": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "h1Body": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "displayBody": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "default"
+          ],
+          "properties": {
+            "min": {
+              "type": "number",
+              "minimum": 0
+            },
+            "max": {
+              "type": "number",
+              "minimum": 0
+            },
+            "default": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "maxFamilies": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "headline": {
+          "enum": [
+            "sans",
+            "serif",
+            "mono"
+          ]
+        },
+        "body": {
+          "enum": [
+            "sans",
+            "serif",
+            "mono"
+          ]
+        }
+      }
+    },
+    "palettePolicy": {
+      "enum": [
+        "inherit",
+        "constrain"
+      ]
+    },
+    "palette": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "white",
+        "paper",
+        "gray",
+        "black",
+        "red",
+        "blue",
+        "yellow",
+        "ranges"
+      ],
+      "properties": {
+        "evidence": {
+          "const": "convention"
+        },
+        "white": {
+          "type": "string",
+          "minLength": 1
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1
+        },
+        "gray": {
+          "type": "string",
+          "minLength": 1
+        },
+        "black": {
+          "type": "string",
+          "minLength": 1
+        },
+        "red": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blue": {
+          "type": "string",
+          "minLength": 1
+        },
+        "yellow": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ranges": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "neutralMaxChroma",
+            "primaryMinChroma",
+            "hues"
+          ],
+          "properties": {
+            "neutralMaxChroma": {
+              "type": "number",
+              "minimum": 0
+            },
+            "primaryMinChroma": {
+              "type": "number",
+              "minimum": 0
+            },
+            "hues": {
+              "type": "array",
+              "minItems": 3,
+              "items": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 360
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grid",
+        "alignment",
+        "skeletons"
+      ],
+      "properties": {
+        "grid": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alignment": {
+          "type": "string",
+          "minLength": 1
+        },
+        "skeletons": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "spec-sheet",
+              "briefing",
+              "poster",
+              "collage",
+              "mosaic",
+              "editorial",
+              "story",
+              "journal",
+              "standard"
+            ]
+          },
+          "minItems": 1
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "principle",
+          "metric",
+          "roles",
+          "op",
+          "threshold",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "principle": {
+            "type": "string",
+            "minLength": 1
+          },
+          "metric": {
+            "enum": [
+              "rect.left",
+              "rect.top",
+              "rect.width",
+              "rect.height",
+              "computedStyle.textAlign",
+              "computedStyle.wordBreak",
+              "computedStyle.fontSize",
+              "computedStyle.fontFamily",
+              "computedStyle.borderWidth",
+              "computedStyle.borderRadius",
+              "computedStyle.shadowBlur",
+              "computedStyle.shadowOffset",
+              "computedStyle.boxShadow",
+              "computedStyle.backgroundImage",
+              "computedStyle.padding",
+              "computedStyle.display",
+              "textMeta.charCount",
+              "textMeta.hasBoxDrawing",
+              "computedStyle.borderWidthMin",
+              "computedStyle.borderWidthMax",
+              "computedStyle.borderRadiusMax",
+              "computedStyle.paddingTop",
+              "computedStyle.paddingRight",
+              "computedStyle.paddingBottom",
+              "computedStyle.paddingLeft",
+              "computedStyle.fontVariantNumeric",
+              "computedStyle.gridColumns"
+            ]
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "op": {
+            "enum": [
+              "range",
+              "spread",
+              "areaRatio",
+              "ratio",
+              "oneOf",
+              "contains",
+              "emptyFraction",
+              "family"
+            ]
+          },
+          "threshold": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "min",
+                  "max"
+                ],
+                "properties": {
+                  "min": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "max": {
+                    "type": "number",
+                    "minimum": 0
+                  }
+                }
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1
+              }
+            ]
+          },
+          "langPrefix": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidence": {
+            "const": "convention"
+          },
+          "narrow": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "below",
+              "min"
+            ],
+            "properties": {
+              "below": {
+                "type": "number",
+                "minimum": 0
+              },
+              "min": {
+                "type": "number",
+                "minimum": 0
+              }
+            }
+          },
+          "requiredRoles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "sameFamily": {
+            "type": "boolean"
+          }
+        },
+        "if": {
+          "properties": {
+            "op": {
+              "enum": [
+                "oneOf",
+                "contains",
+                "family"
+              ]
+            }
+          }
+        },
+        "then": {
+          "properties": {
+            "threshold": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "threshold": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "min",
+                "max"
+              ],
+              "properties": {
+                "min": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "max": {
+                  "type": "number",
+                  "minimum": 0
+                }
+              }
+            }
+          }
+        }
+      },
+      "minItems": 3
+    },
+    "a11yNotes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "composes": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "uniqueItems": true
+    },
+    "resolutions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "surfaceColors": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence",
+        "values"
+      ],
+      "properties": {
+        "evidence": {
+          "const": "convention"
+        },
+        "values": {
+          "type": "object",
+          "propertyNames": {
+            "enum": [
+              "canvas",
+              "ink",
+              "stripe",
+              "alternate",
+              "paper",
+              "prompt"
+            ]
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^#[0-9a-f]{6}$"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "palettePolicy": {
+            "enum": [
+              "constrain"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "palette"
+        ]
+      },
+      "else": {
+        "properties": {
+          "palette": false
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "id": {
+            "enum": [
+              "hairline-brutal"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "composes",
+          "resolutions"
+        ],
+        "properties": {
+          "composes": {
+            "const": [
+              "hairline",
+              "neo-brutal"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "composes": false,
+          "resolutions": false
+        }
+      }
+    }
+  ]
+}

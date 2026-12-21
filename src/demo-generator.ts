@@ -8,6 +8,7 @@
  * it drift-checkable (manifest.ts checkDemo). Regions carry data-demo-region for
  * the completeness contract.
  */
+import { styleSurface } from "./style-surfaces.js";
 import type { TokensDocument } from "./tokens-schema.js";
 import { toCssVars } from "./adapters/css-adapter.js";
 import { computeTokenHash } from "./validator.js";
@@ -24,7 +25,7 @@ import { generateMosaicDemo } from "./demo-mosaic.js";
 import { generatePosterDemo } from "./demo-poster.js";
 import { generateSpecSheetDemo } from "./demo-spec-sheet.js";
 import { generateStoryDemo } from "./demo-story.js";
-import { COPY, type DemoCopy } from "./demo-copy.js";
+import { COPY, STYLE_COPY_KO, type DemoCopy } from "./demo-copy.js";
 import { webfontHeadTags } from "./font-sources.js";
 
 /** Regions the completeness contract (manifest.checkDemo) requires. */
@@ -36,11 +37,15 @@ export const DEMO_REGIONS = ["nav", "hero", "features", "form", "footer"] as con
 type Tier = "safe" | "balanced" | "bold";
 
 export function generateDemo(doc: TokensDocument): string {
+  return styleSurface(doc, render(doc));
+}
+
+function render(doc: TokensDocument): string {
   const tier: Tier = doc.meta.expression ?? "balanced";
   const ko = doc.meta.locales?.includes("ko") ?? false;
-  const copy: DemoCopy = ko ? COPY.ko : COPY.en;
+  const copy: DemoCopy = ko ? (doc.meta.style ? STYLE_COPY_KO : COPY.ko) : COPY.en;
   const hash = computeTokenHash(doc);
-  const brand = htmlEscape(doc.meta.recipe);
+  const brand = htmlEscape(doc.meta.style ? doc.meta.productName ?? doc.meta.recipe : doc.meta.recipe);
   const snapshot = JSON.stringify({ builtFromTokenHash: hash, generatedAt: doc.meta.generatedAt });
   if (doc.meta.skeleton === "editorial") {
     return generateEditorialDemo(doc, tier, ko, copy, brand, snapshot);

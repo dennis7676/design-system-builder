@@ -1,0 +1,131 @@
+{
+  "id": "editorial",
+  "version": "1.0.0",
+  "name": "Editorial",
+  "name_ko": "에디토리얼",
+  "summary": "Contrast large serif headlines with a narrow reading column.",
+  "evidence": "secondary",
+  "sources": [
+    {
+      "kind": "url",
+      "ref": "https://trends.daisyui.com/trend/editorial-design/",
+      "label": "Editorial design"
+    },
+    {
+      "kind": "url",
+      "ref": "https://www.smashingmagazine.com/2019/08/inspired-design-decisions-ernest-journal/",
+      "label": "Ernest Journal design decisions"
+    }
+  ],
+  "principles": [
+    {
+      "id": "E1",
+      "rule": "Lead with a large serif title.",
+      "question": "Can a reader scan from headline to lead?",
+      "evidence": "secondary"
+    },
+    {
+      "id": "E2",
+      "rule": "Use asymmetric columns and reserve full width for images and quotations.",
+      "question": "Can the eye return to the next line easily?",
+      "evidence": "secondary"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "shadowOffsetPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 4,
+      "max": 5,
+      "default": 4.5
+    },
+    "maxFamilies": 2,
+    "headline": "serif",
+    "body": "sans"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Asymmetric spread",
+    "alignment": "Reading column",
+    "skeletons": [
+      "editorial",
+      "story"
+    ]
+  },
+  "checks": [
+    {
+      "id": "serif",
+      "principle": "E1",
+      "metric": "computedStyle.fontFamily",
+      "roles": [
+        "title"
+      ],
+      "op": "family",
+      "threshold": [
+        "serif"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "scale",
+      "principle": "E1",
+      "metric": "computedStyle.fontSize",
+      "roles": [
+        "title",
+        "body"
+      ],
+      "op": "ratio",
+      "threshold": {
+        "min": 2,
+        "max": 6
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "measure",
+      "principle": "E2",
+      "metric": "rect.width",
+      "roles": [
+        "body"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 1,
+        "max": 720
+      },
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Keep body type readable and allow headlines to wrap when zoomed."
+  ]
+}

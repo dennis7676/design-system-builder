@@ -1,3 +1,5 @@
+import { getStyle, needsStylePalette, styleConflicts } from "./style-packs.js";
+import { applyStyle } from "./style-tokens.js";
 import type { BrandJson, BrandOverrides } from "./brand-schema.js";
 import { normalizeToneVector } from "./brand-schema.js";
 import { TEXTURE_GRAIN_OVERLAY } from "./edge-point.js";
@@ -42,13 +44,27 @@ export function buildTokens(brand: BrandJson, recipe: Recipe, opts: BuildOptions
     );
   }
   const base = structuredClone(recipe.base) as MutableBase;
-  const typeScale = computeTypeScale(base.primitive, recipe.typeScale?.ratio);
+  const [conflict] = styleConflicts(brand, recipe);
+  if (conflict) throw new BuildError(conflict.message, conflict.code);
+  const pack = brand.style === undefined ? undefined : getStyle(brand.style);
+  if (pack) applyStyle(pack, base, allLeaves(base), needsStylePalette(pack, recipe));
+  const typeScale = computeTypeScale(base.primitive, pack ? undefined : recipe.typeScale?.ratio);
 
   applyComponentContrastPairs(base, recipe.key);
   const overrideMeta = applyOverrides(base, brand.overrides ?? {});
   applyLocaleFonts(base, brand, recipe);
   const edgePhilosophy = applyEdges(base, brand, recipe.philosophy as Philosophy);
-  const philosophy = applyMotif(base, brand, edgePhilosophy);
+  const original = applyMotif(base, brand, edgePhilosophy);
+  const philosophy = !pack ? original : {
+    ...original,
+    decisionTrace: [...original.decisionTrace, {
+      axis: "style",
+      value: pack.id,
+      rationale: pack.summary,
+      coversTokenPath: ["semantic.style.*", "primitive.radius.*", "semantic.typography.*", "primitive.font.size.*",
+        ...(pack.palette ? ["primitive.color.*"] : [])],
+    }],
+  };
 
   return {
     version: "1.0.0",
@@ -56,13 +72,14 @@ export function buildTokens(brand: BrandJson, recipe: Recipe, opts: BuildOptions
     meta: {
       generatedAt: opts.generatedAt ?? "1970-01-01T00:00:00Z",
       recipe: recipe.key,
+      ...(pack ? { style: pack.id, productName: brand.product.name } : {}),
       toneVector: normalizeToneVector(brand.branding.tone_vector),
       requiredTargets: targetsFor(brand),
       philosophy,
       typeScale,
       ...(brand.expression !== undefined ? { expression: brand.expression } : {}),
       ...(brand.product.locales !== undefined && brand.product.locales.length > 0 ? { locales: [...brand.product.locales] } : {}),
-      ...(recipe.skeleton !== undefined ? { skeleton: recipe.skeleton } : {}),
+      ...(pack ? { skeleton: pack.layout.skeletons[0]! } : recipe.skeleton !== undefined ? { skeleton: recipe.skeleton } : {}),
       ...(overrideMeta.colorOverride !== undefined ? { colorOverride: overrideMeta.colorOverride } : {}),
       ...(overrideMeta.motionOverride !== undefined ? { motionOverride: overrideMeta.motionOverride } : {}),
     },

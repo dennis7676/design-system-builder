@@ -181,3 +181,14 @@ Gates at cut time: 532 tests + `tsc --noEmit` clean on main;
 `prepublishOnly` re-runs both. Releases need an interactive `npm login`
 first — it prompts for a username, so it cannot run inside an agent
 session.
+
+`0.3.0` - 2026-12-20. Style packs and rendered-page checks.
+
+- **Nine style packs** select a layout independently of all ten recipes,
+  including the explicit Hairline Brutal combination.
+- **Build and handoff** carry opt-in constraints through web tokens, both HTML
+  surfaces, DESIGN.md section 11 and the usage contract.
+- **Style checks** publish the snapshot schema, browser capture function and
+  strict or advisory CLI with recorded waivers.
+- **Interview** adds an optional style choice after brand personality.
+  Existing MCP build and suggest tools handle the same input.

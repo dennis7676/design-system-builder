@@ -1,3 +1,5 @@
+import { isDeepStrictEqual } from "node:util";
+import { findStyle } from "./style-packs.js";
 import type { TokensDocument } from "./tokens-schema.js";
 import { computeTokenHash, type Finding } from "./validator.js";
 import {
@@ -62,6 +64,28 @@ function checkContract(doc: TokensDocument, surfaces: Surfaces, findings: Findin
       meta: { surface: "contract.json", expected, actual: null, parseError: error instanceof Error ? error.message : String(error) },
     });
     return;
+  }
+  if (doc.meta.style !== undefined) {
+    const contract = parsed as { style?: unknown; gates?: { code: string }[] } | null;
+    const pack = findStyle(doc.meta.style);
+    if (!pack) {
+      findings.push(incomplete("contract.json", "style"));
+      return;
+    }
+    if (!isDeepStrictEqual(contract?.style, pack) || !Array.isArray(contract?.gates) ||
+        !contract.gates.some(g => g?.code === "style-token-constraint")) {
+      findings.push(incomplete("contract.json", "style"));
+    }
+    if (!surfaces.designMd.includes("## 11. Style Grammar") ||
+        !pack.principles.every(p => surfaces.designMd.includes(p.rule) && surfaces.designMd.includes(p.question))) {
+      findings.push(incomplete("DESIGN.md", "style"));
+    }
+    for (const [name, html] of [["demo", surfaces.demoHtml], ["styleguide", surfaces.styleguideHtml]] as const) {
+      if (!html.includes(`<body data-style="${pack.id}">`) || !html.includes(`body[data-style="${pack.id}"]`) ||
+          !html.includes('<h1 data-style-role="title">') || !html.includes("var(--semantic-style-border)")) {
+        findings.push(incomplete(name, "style"));
+      }
+    }
   }
   const actual = contractBuiltHash(parsed);
   if (actual !== expected) {
@@ -232,7 +256,7 @@ function designMdComplete(doc: TokensDocument, element: RequiredElement, markdow
   }
 }
 
-function incomplete(surface: string, element: RequiredElement): Finding {
+function incomplete(surface: string, element: RequiredElement | "style"): Finding {
   return {
     severity: "error",
     code: "surface-incomplete",

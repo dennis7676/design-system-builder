@@ -1,6 +1,6 @@
 {
   "name": "design-system-builder",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Interview-driven design system generator — intent token SSOT → multi-target adapters (web M2, video M4)",
   "type": "module",
   "license": "MIT",
@@ -45,6 +45,7 @@
   ],
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",
+    "ajv": "^8.20.0",
     "zod": "^4.4.3"
   },
   "repository": {

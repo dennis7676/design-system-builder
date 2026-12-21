@@ -1,0 +1,144 @@
+{
+  "id": "blueprint",
+  "version": "1.0.0",
+  "name": "Blueprint",
+  "name_ko": "블루프린트",
+  "summary": "Place measured annotations and thin lines on graph paper.",
+  "evidence": "convention",
+  "sources": [
+    {
+      "kind": "repo",
+      "ref": "references/recipes/blueprint.json",
+      "label": "Drafting recipe principles"
+    }
+  ],
+  "principles": [
+    {
+      "id": "D1",
+      "rule": "Use a subdued orthogonal grid.",
+      "question": "Does the grid stay behind the content?",
+      "evidence": "convention"
+    },
+    {
+      "id": "D2",
+      "rule": "Frame the drawing with thin square edges.",
+      "question": "Do rules meet at precise corners?",
+      "evidence": "convention"
+    },
+    {
+      "id": "D3",
+      "rule": "Set dimensions in monospace and emphasize one correction.",
+      "question": "Can adjacent measurements be compared?",
+      "evidence": "convention"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "shadowOffsetPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 2.5,
+      "max": 3.5,
+      "default": 3.25
+    },
+    "maxFamilies": 2,
+    "headline": "sans",
+    "body": "sans"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Orthogonal graph paper",
+    "alignment": "Axis aligned",
+    "skeletons": [
+      "spec-sheet"
+    ]
+  },
+  "checks": [
+    {
+      "id": "grid",
+      "principle": "D1",
+      "metric": "computedStyle.backgroundImage",
+      "roles": [
+        "panel"
+      ],
+      "op": "contains",
+      "threshold": [
+        "linear-gradient"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "thin-rule",
+      "principle": "D2",
+      "metric": "computedStyle.borderWidthMin",
+      "roles": [
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 1,
+        "max": 1
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "square",
+      "principle": "D2",
+      "metric": "computedStyle.borderRadiusMax",
+      "roles": [
+        "panel",
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 0,
+        "max": 0
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "annotation",
+      "principle": "D3",
+      "metric": "computedStyle.fontFamily",
+      "roles": [
+        "label"
+      ],
+      "op": "family",
+      "threshold": [
+        "monospace"
+      ],
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Check text contrast over grid intersections and keep labels legible at zoom."
+  ]
+}

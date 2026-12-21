@@ -1,0 +1,166 @@
+{
+  "id": "hairline-brutal",
+  "version": "1.0.0",
+  "name": "Hairline Brutal",
+  "name_ko": "헤어라인 브루털",
+  "summary": "Reserve heavy strokes and hard shadows for primary actions.",
+  "evidence": "convention",
+  "sources": [
+    {
+      "kind": "repo",
+      "ref": "src/demo-spec-sheet.ts",
+      "label": "Spec sheet dividers"
+    },
+    {
+      "kind": "repo",
+      "ref": "references/styles/neo-brutal.json",
+      "label": "Primary action convention"
+    }
+  ],
+  "principles": [
+    {
+      "id": "C1",
+      "rule": "Keep structural panels thin and flat.",
+      "question": "Do quiet dividers recede?",
+      "evidence": "convention"
+    },
+    {
+      "id": "C2",
+      "rule": "Give only primary actions a heavy border and offset shadow.",
+      "question": "Is there a clear action without competing elevation?",
+      "evidence": "convention"
+    }
+  ],
+  "tokenConstraints": {
+    "evidence": "convention",
+    "radiusPx": {
+      "min": 0,
+      "max": 2,
+      "default": 0
+    },
+    "borderPx": {
+      "min": 1,
+      "max": 1,
+      "default": 1
+    },
+    "actionBorderPx": {
+      "min": 3,
+      "max": 5,
+      "default": 4
+    },
+    "shadowOffsetPx": {
+      "min": 4,
+      "max": 6,
+      "default": 4
+    },
+    "shadowBlurPx": {
+      "min": 0,
+      "max": 0,
+      "default": 0
+    },
+    "h1Body": {
+      "min": 1.5,
+      "max": 2,
+      "default": 1.75
+    },
+    "displayBody": {
+      "min": 2.5,
+      "max": 3.5,
+      "default": 3
+    },
+    "maxFamilies": 2,
+    "headline": "sans",
+    "body": "sans"
+  },
+  "palettePolicy": "inherit",
+  "layout": {
+    "grid": "Fine ruled rows",
+    "alignment": "Left",
+    "skeletons": [
+      "spec-sheet",
+      "briefing"
+    ]
+  },
+  "checks": [
+    {
+      "id": "thin-rule",
+      "principle": "C1",
+      "metric": "computedStyle.borderWidthMin",
+      "roles": [
+        "panel"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 1,
+        "max": 1
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "no-shadow",
+      "principle": "C1",
+      "metric": "computedStyle.boxShadow",
+      "roles": [
+        "panel"
+      ],
+      "op": "oneOf",
+      "threshold": [
+        "none"
+      ],
+      "evidence": "convention"
+    },
+    {
+      "id": "action-stroke",
+      "principle": "C2",
+      "metric": "computedStyle.borderWidthMin",
+      "roles": [
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 3,
+        "max": 5
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "hard-shadow",
+      "principle": "C2",
+      "metric": "computedStyle.shadowBlur",
+      "roles": [
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 0,
+        "max": 0
+      },
+      "evidence": "convention"
+    },
+    {
+      "id": "offset",
+      "principle": "C2",
+      "metric": "computedStyle.shadowOffset",
+      "roles": [
+        "primary"
+      ],
+      "op": "range",
+      "threshold": {
+        "min": 4,
+        "max": 6
+      },
+      "evidence": "convention"
+    }
+  ],
+  "a11yNotes": [
+    "Keep secondary controls discoverable and distinct from disabled controls."
+  ],
+  "composes": [
+    "hairline",
+    "neo-brutal"
+  ],
+  "resolutions": [
+    "Hairline owns structural borders, corners and secondary controls.",
+    "Neo Brutal owns primary action borders and offset shadows only."
+  ]
+}

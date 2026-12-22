@@ -101,7 +101,7 @@ interface ValidateResult {
 export function createMcpServer(): McpServer {
   const server = new McpServer({
     name: "design-system-builder",
-    version: "0.3.1",
+    version: "0.4.0",
   });
 
   server.registerTool(

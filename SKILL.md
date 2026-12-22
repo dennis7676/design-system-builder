@@ -284,6 +284,10 @@ motif conflict, resolve it with the user instead of forcing the build.
    `file://`), `out/DESIGN.md`. `orphan-token` **warnings** are fine; only
    `error`-severity findings block.
 
+Icons: follow `icons` in `contract.json` (also DESIGN.md section 12). Lucide is the
+default set. If the product already uses another set, keep it and apply the same
+sizes and stroke.
+
 Report to the user: recipe chosen + why (nearest tone anchor), tokenHash, and
 the three surface paths.
 

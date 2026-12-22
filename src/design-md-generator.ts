@@ -1,3 +1,4 @@
+import { iconStandard } from "./icon-standard.js";
 import { getStyle } from "./style-packs.js";
 import type { TokensDocument } from "./tokens-schema.js";
 import { computeTokenHash } from "./validator.js";
@@ -42,7 +43,20 @@ export function generateDesignMd(doc: TokensDocument): string {
       ...pack.principles.map(p => `- **${p.id}** (${p.evidence}) ${p.rule} ${p.question}`),
       ...pack.a11yNotes.map(note => `- Accessibility: ${note}`)].join("\n"));
   }
+  parts.push(icons(doc));
   return `${parts.join("\n\n")}\n`;
+}
+
+function icons(doc: TokensDocument): string {
+  const standard = iconStandard(doc);
+  return [
+    "## 12. Icons",
+    `Set: [${standard.set}](${standard.source}). License: ${standard.license}`,
+    "| Size | px | Use |",
+    "| - | - | - |",
+    ...standard.sizes.map((size) => `| ${size.name} | ${size.px} | ${mdEscape(size.use)} |`),
+    ...standard.rules.map((rule) => `- ${rule}`),
+  ].join("\n");
 }
 
 function philosophy(doc: TokensDocument): string {

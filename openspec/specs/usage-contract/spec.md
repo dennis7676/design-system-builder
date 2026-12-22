@@ -11,7 +11,7 @@ do/don't rules, the public/internal token API surface (prefixes, classes,
 units, leaf types), a component registry snapshot (rollout recipes, states,
 per-primitive variants/properties/contrast roles), a video contract snapshot
 (declared realizable paths, skipped video leaf types, and parity gate code),
-the gate catalog, the accessibility floors (MIN_RATIO, disabled exemption,
+the icon standard (set, license, sizes, stroke and rules), the gate catalog, the accessibility floors (MIN_RATIO, disabled exemption,
 gradient worst-case-stop), the finite enums (recipes, expression, skeleton,
 motion presets), and guarantees each carrying a proof pointer.
 
@@ -177,7 +177,8 @@ existing font source model. Families classified as `google` SHALL emit
 `@remotion/google-fonts/<Package>` imports and `loadVideoFonts()` calls, where
 `<Package>` is the family name with spaces removed. Families classified as
 `css-url` SHALL emit `cdnFontStylesheets` entries with their configured CDN
-URL and SHALL NOT emit Google font imports. Families classified as `system`
+URL and SHALL NOT emit Google font imports. Families classified as `font-face`
+SHALL emit the same entries with a `data:text/css` URL. Families classified as `system`
 SHALL be excluded from generated loaders.
 
 #### Scenario: google family imports loadFont

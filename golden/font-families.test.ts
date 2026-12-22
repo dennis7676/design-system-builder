@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
-  CSS_URL_FONT_SOURCES, FONT_FAMILY_CATALOG, GOOGLE_FONT_FAMILIES, SYSTEM_FONT_FAMILIES,
+  CSS_URL_FONT_SOURCES, FONT_FACE_SOURCES, FONT_FAMILY_CATALOG, GOOGLE_FONT_FAMILIES, SYSTEM_FONT_FAMILIES,
   evaluateStyle, fontFamilyKey, getStyle, leadingFamily, type StyleSnapshot,
 } from "../src/index.js";
 
@@ -30,7 +30,7 @@ describe("G-FF1: font catalog", () => {
   });
 
   it("classifies every family this package loads or names", () => {
-    const named = [...GOOGLE_FONT_FAMILIES, ...Object.keys(CSS_URL_FONT_SOURCES), ...SYSTEM_FONT_FAMILIES];
+    const named = [...GOOGLE_FONT_FAMILIES, ...Object.keys(CSS_URL_FONT_SOURCES), ...Object.keys(FONT_FACE_SOURCES), ...SYSTEM_FONT_FAMILIES];
     expect(named.filter(name => leadingFamily(name) === "unknown")).toEqual([]);
   });
 

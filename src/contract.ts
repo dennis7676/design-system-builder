@@ -12,6 +12,7 @@ import {
   type ComponentPrimitiveDefinition,
 } from "./component-registry.js";
 import { EXPORT_GATE_CODES } from "./gate.js";
+import { iconStandard, type IconStandard } from "./icon-standard.js";
 import { MOTION_EASING_PRESETS } from "./motion-easing.js";
 import { RECIPE_ORDER } from "./recipe-selection.js";
 import { VIDEO_SKIPPED_TYPES } from "./transformer.js";
@@ -90,6 +91,7 @@ export interface UsageContract {
   };
   readonly tokens: Record<string, unknown>;
   readonly components: Record<string, unknown>;
+  readonly icons: IconStandard;
   readonly video: {
     readonly realizablePaths: readonly string[];
     readonly skippedTypes: readonly string[];
@@ -138,6 +140,7 @@ export function buildContract(doc: TokensDocument): UsageContract {
       p3RolloutRecipes: [...COMPONENT_P3_ROLLOUT],
       patterns: compositeRegistrySnapshot(COMPONENT_P3_PATTERNS),
     },
+    icons: iconStandard(doc),
     video: {
       realizablePaths: [...videoContractPaths(doc.meta.recipe)],
       skippedTypes: [...VIDEO_SKIPPED_TYPES],

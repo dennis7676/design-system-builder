@@ -1,12 +1,15 @@
 import { resolveToken, tokenEntries, tokenMap } from "./surface-data.js";
 import type { TokensDocument } from "./tokens-schema.js";
 
-export type FontSourceKind = "google" | "css-url" | "system";
+export type FontSourceKind = "google" | "css-url" | "font-face" | "system";
 
 export interface WebfontSource {
   readonly family: string;
-  readonly kind: "google" | "css-url";
+  readonly kind: "google" | "css-url" | "font-face";
+  /** Stylesheet address. A "font-face" source has a data URL that holds `css`. */
   readonly url: string;
+  /** Rules to inline instead of linking. Only "font-face" sources have them. */
+  readonly css?: string;
 }
 
 export interface WebfontCollection {
@@ -36,10 +39,22 @@ export const GOOGLE_FONT_FAMILIES = [
 
 export const CSS_URL_FONT_SOURCES = {
   SUIT: "https://cdn.jsdelivr.net/gh/sun-typeface/SUIT@2/fonts/static/woff2/SUIT.css",
-  NanumSquareRound: "https://hangeul.pstatic.net/hangeul_static/css/nanum-square-round.css",
   Pretendard: "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css",
   "Pretendard Variable": "https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css",
 } as const satisfies Readonly<Record<string, string>>;
+
+/**
+ * Families whose publisher stylesheet gives every weight its own family name
+ * and no font-weight. Linking that sheet makes browsers fake bold titles from
+ * the regular file. The faces are declared here with their weights instead.
+ * The files stay on the publisher's host.
+ */
+export const FONT_FACE_SOURCES: Readonly<Record<string, readonly { readonly weight: number; readonly url: string }[]>> = {
+  NanumSquareRound: ([["L", 300], ["R", 400], ["B", 700], ["EB", 800]] as const).map(([suffix, weight]) => ({
+    weight,
+    url: `https://hangeul.pstatic.net/hangeul_static/webfont/NanumSquareRound/NanumSquareRound${suffix}.woff2`,
+  })),
+};
 
 export const SYSTEM_FONT_FAMILIES = [
   "-apple-system",
@@ -57,6 +72,7 @@ export function fontSourceKinds(family: string): readonly FontSourceKind[] {
   const kinds: FontSourceKind[] = [];
   if ((GOOGLE_FONT_FAMILIES as readonly string[]).includes(family)) kinds.push("google");
   if (Object.hasOwn(CSS_URL_FONT_SOURCES, family)) kinds.push("css-url");
+  if (Object.hasOwn(FONT_FACE_SOURCES, family)) kinds.push("font-face");
   if ((SYSTEM_FONT_FAMILIES as readonly string[]).includes(family)) kinds.push("system");
   return kinds;
 }
@@ -78,12 +94,17 @@ export function collectWebfonts(doc: TokensDocument): WebfontCollection {
       continue;
     }
     if (kind === "system") continue;
-    const url = kind === "google" ? googleCss2Url(family, weights) : cssUrlFor(family);
+    if (kind === "google") {
+      sources.push({ family, kind, url: googleCss2Url(family, weights) });
+      continue;
+    }
+    const url = stylesheetUrl(family);
     if (url === undefined) {
       missingFamilies.push(family);
       continue;
     }
-    sources.push({ family, kind, url });
+    const css = fontFaceCss(family);
+    sources.push({ family, kind, url, ...(css !== undefined ? { css } : {}) });
   }
 
   return { sources, missingFamilies };
@@ -100,7 +121,7 @@ export function webfontHeadTags(doc: TokensDocument): readonly string[] {
     tags.push('<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>');
   }
   for (const source of webfonts.sources) {
-    tags.push(`<link rel="stylesheet" href="${source.url}">`);
+    tags.push(source.css !== undefined ? `<style>${source.css}</style>` : `<link rel="stylesheet" href="${source.url}">`);
   }
   for (const family of webfonts.missingFamilies) {
     tags.push(`<!-- webfont: no source for ${commentText(family)} -->`);
@@ -108,8 +129,21 @@ export function webfontHeadTags(doc: TokensDocument): readonly string[] {
   return tags;
 }
 
+/** CSS ignores @import rules that follow any other rule, so the faces go last. */
 export function webfontImportCss(doc: TokensDocument): string {
-  return collectWebfonts(doc).sources.map((source) => `@import url("${source.url}");`).join("\n");
+  const { sources } = collectWebfonts(doc);
+  return [
+    ...sources.filter((source) => source.css === undefined).map((source) => `@import url("${source.url}");`),
+    ...sources.flatMap((source) => source.css ?? []),
+  ].join("\n");
+}
+
+export function fontFaceCss(family: string): string | undefined {
+  if (!Object.hasOwn(FONT_FACE_SOURCES, family)) return undefined;
+  return FONT_FACE_SOURCES[family]!
+    .map(({ weight, url }) =>
+      `@font-face { font-family: "${family}"; font-style: normal; font-weight: ${weight}; font-display: swap; src: url("${url}") format("woff2"); }`)
+    .join("\n");
 }
 
 function collectFontFamilies(doc: TokensDocument): readonly string[] {
@@ -140,7 +174,10 @@ function collectFontWeights(doc: TokensDocument): readonly number[] {
   return [...weights].sort((a, b) => a - b);
 }
 
-function cssUrlFor(family: string): string | undefined {
+/** One loadable stylesheet address for a "css-url" or "font-face" family. */
+export function stylesheetUrl(family: string): string | undefined {
+  const faces = fontFaceCss(family);
+  if (faces !== undefined) return `data:text/css,${encodeURIComponent(faces)}`;
   for (const [name, url] of Object.entries(CSS_URL_FONT_SOURCES)) {
     if (name === family) return url;
   }

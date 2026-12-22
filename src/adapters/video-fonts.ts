@@ -1,4 +1,4 @@
-import { CSS_URL_FONT_SOURCES, fontSourceKind } from "../font-sources.js";
+import { fontSourceKind, stylesheetUrl } from "../font-sources.js";
 import type { TokensDocument } from "../tokens-schema.js";
 import { toRealizedVideo } from "../transformer.js";
 import { fontAssets } from "./video-adapter.js";
@@ -34,8 +34,8 @@ export function toFontsTs(doc: TokensDocument): string {
       });
       continue;
     }
-    if (kind === "css-url") {
-      const url = cssUrlForFamily(family);
+    if (kind === "css-url" || kind === "font-face") {
+      const url = stylesheetUrl(family);
       if (url !== undefined) cdnFonts.push({ family, url });
     }
   }
@@ -94,10 +94,6 @@ function emitLoadVideoFonts(fonts: readonly GoogleFontLoader[]): string {
 ${fonts.map((font) => `    ${JSON.stringify(font.family)}: ${font.importName}().fontFamily,`).join("\n")}
   };
 }`;
-}
-
-function cssUrlForFamily(family: string): string | undefined {
-  return Object.entries(CSS_URL_FONT_SOURCES).find(([name]) => name === family)?.[1];
 }
 
 function safeIdentifier(value: string): string {

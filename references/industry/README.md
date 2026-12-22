@@ -8,11 +8,14 @@ during elicitation; the reproducibility boundary is still the confirmed `brand.j
 ## Provenance
 
 - Source: [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — `.claude/skills/ui-ux-pro-max/data/`
-- License: MIT (compatible; retain attribution)
+- License: MIT, Copyright (c) 2024 Next Level Builder. The full text is in [LICENSE](LICENSE) and ships with these files.
 - Imported commit: `12b486b22e67` (v2.10.2), 2026-07-10
 - Scope: **4 interview-relevant tables only** (colors, products, typography, styles).
   Deliberately excluded: `google-fonts.csv` (743 KB bulk), per-framework `stacks/*`,
   `ux-guidelines.csv` (overlaps our `gate`/`validator`), `charts/icons/motion` (out of token scope).
+- Local changes: `typography.csv` rows 20 and 39 (2026-12-22). They named Satoshi, General Sans and
+  Clash Display, whose terms we could not confirm. They now name the Google Fonts that their own
+  `CSS Import` column already loads. Every family in the table is OFL 1.1 or Apache 2.0.
 
 ## Files
 

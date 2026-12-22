@@ -6,7 +6,7 @@ TBD - created by archiving change 2026-07-03-add-webfont-loading. Update Purpose
 ### Requirement: Complete font source coverage
 
 The font source manifest SHALL cover every family name appearing in any
-recipe (base and locales) with exactly one of google / css-url / system,
+recipe (base and locales) with exactly one of google / css-url / font-face / system,
 and the css-url entries SHALL use the operator-verified pinned URLs from
 proposal.md verbatim.
 
@@ -20,7 +20,8 @@ proposal.md verbatim.
 Generated demo.html and styleguide.html SHALL include stylesheet links for
 every non-system family in the document, and the CLI SHALL write a
 `fonts.css` artifact with equivalent @import statements while leaving
-tokens.css import-free.
+tokens.css import-free. A `font-face` family SHALL be written as inline
+@font-face rules, one per weight, placed after every @import statement.
 
 #### Scenario: luxury ko demo loads its named fonts
 
@@ -32,4 +33,10 @@ tokens.css import-free.
 
 - **WHEN** a document contains a fontFamily leaf the manifest cannot resolve
 - **THEN** the generated head contains a `webfont: no source` comment naming it
+
+#### Scenario: a publisher stylesheet without weights
+
+- **WHEN** the demo generates for warm-creator with locales [ko]
+- **THEN** NanumSquareRound has one @font-face rule per weight
+- **AND** titles at weight 600 use the bold file instead of a synthesized bold
 

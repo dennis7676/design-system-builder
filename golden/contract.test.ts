@@ -24,7 +24,7 @@ import type { TokensDocument } from "../src/tokens-schema.js";
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
 const SAMPLE = JSON.parse(readFileSync(join(here, "sample.tokens.json"), "utf8")) as TokensDocument;
-const CONTRACT_SHA256 = "0064f54c98964a1f65827b68b056736404e7d96150237ec8bbee847913e66f7d";
+const CONTRACT_SHA256 = "6b0b427846a255ed1c6f97c6b683a820e51b27945ca0cb942679b4547fe49b58";
 
 const sha256 = (value: string): string => createHash("sha256").update(value).digest("hex");
 

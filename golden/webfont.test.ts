@@ -11,6 +11,7 @@ import {
   collectWebfonts,
   fontSourceKinds,
   loadRecipes,
+  toFontsTs,
   type Recipe,
   webfontImportCss,
 } from "../src/index.js";
@@ -90,6 +91,37 @@ describe("G-W3 — unknown family marker", () => {
     const doc = withExtraFamily(buildFor("minimal-tech"), "Mystery Sans");
     expect(generateDemo(doc)).toContain("<!-- webfont: no source for Mystery Sans -->");
     expect(collectWebfonts(doc).missingFamilies).toEqual(["Mystery Sans"]);
+  });
+});
+
+describe("G-W5: faces declared with weights", () => {
+  const doc = buildFor("warm-creator", ["ko"]);
+  const source = collectWebfonts(doc).sources.find((item) => item.family === "NanumSquareRound")!;
+
+  it("maps one family name to a real file per weight", () => {
+    const faces = [...source.css!.matchAll(/font-family: "([^"]+)";.*?font-weight: (\d+);.*?NanumSquareRound(\w+)\.woff2/g)];
+    expect(faces.map((m) => [m[1], m[2], m[3]])).toEqual([
+      ["NanumSquareRound", "300", "L"], ["NanumSquareRound", "400", "R"],
+      ["NanumSquareRound", "700", "B"], ["NanumSquareRound", "800", "EB"],
+    ]);
+  });
+
+  it("inlines the faces and drops the publisher stylesheet", () => {
+    for (const html of [generateDemo(doc), generateStyleguide(doc)]) {
+      expect(html).toContain(`<style>${source.css}</style>`);
+      expect(html).not.toContain("nanum-square-round.css");
+    }
+  });
+
+  it("keeps every import ahead of the faces in fonts.css", () => {
+    const css = webfontImportCss(doc);
+    expect(css).toContain(source.css!);
+    expect(css.lastIndexOf("@import")).toBeLessThan(css.indexOf("@font-face"));
+  });
+
+  it("offers the faces as a stylesheet address for video", () => {
+    expect(decodeURIComponent(source.url)).toBe(`data:text/css,${source.css}`);
+    expect(toFontsTs(doc)).toContain(`{ "family": "NanumSquareRound", "url": "${source.url}" }`);
   });
 });
 

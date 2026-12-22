@@ -160,6 +160,30 @@ npm 설치본에서는 `design-system-builder-mcp` 바이너리를 직접 지정
 
 핵심: Pretendard(고딕 전반) · Noto Serif KR(세리프) · IBM Plex Sans KR(enterprise 지명) · SUIT(creative-multiscale 지명) · NanumSquareRound(warm-creator 지명) · Gowun Batang/Dodum · Nanum Myeongjo · Paperlogy(디스플레이).
 
+## 아이콘
+
+제품 하나에 아이콘 세트 하나를 씁니다. 기본 세트는 [Lucide](https://lucide.dev)이고
+라이선스는 ISC, 일부 아이콘은 MIT입니다. 이미 다른 세트를 쓰는 제품은 그 세트를
+유지하고 크기와 선 굵기만 맞춥니다. 아이콘 파일은 이 저장소에 없습니다.
+
+| 이름 | 크기 | 쓰는 곳 |
+|---|---|---|
+| `sm` | 16px | 본문이나 캡션 옆 |
+| `md` | 20px | 버튼, 입력창, 메뉴 |
+| `lg` | 24px | 제목 옆, 단독 아이콘 |
+
+선 굵기는 크기와 관계없이 1.5px로 유지합니다. 패널 테두리가 2px 이상인
+스타일(`neo-brutal`)에서는 2px입니다. 이 크기와 굵기는 이 저장소의 관례입니다.
+
+```tsx
+import { Search } from "lucide-react";
+
+<button aria-label="검색"><Search size={20} strokeWidth={1.5} nonScalingStroke /></button>
+```
+
+`nonScalingStroke`가 없는 이전 버전에서는 `absoluteStrokeWidth`를 씁니다. 전체 기준은
+`contract.json`의 `icons`와 `DESIGN.md` 12절에 기록됩니다.
+
 ## 기술 계약 (요약)
 
 - **intent-only SSOT**: `tokens.json`은 의도값만 담는다(`space.comfortable` →
@@ -185,5 +209,6 @@ npm 설치본에서는 `design-system-builder-mcp` 바이너리를 직접 지정
 
 ## License
 
-MIT — see [LICENSE](./LICENSE). Bundled reference recipes carry their own
-NOTICE; fonts follow their own OFL licenses.
+MIT, [LICENSE](./LICENSE). 업종별 추천표(`references/industry/*.csv`)는 Next Level Builder의
+MIT 자료이며 고지는 [references/industry/LICENSE](./references/industry/LICENSE)에 있습니다.
+글꼴과 아이콘 파일은 이 저장소에 없습니다. 각 제작사의 라이선스를 따릅니다.

@@ -40,6 +40,10 @@
 | NanumSquareRound, NanumBarunGothic | 네이버 나눔글꼴 OFL 고지, [공공누리 안내](https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=10431&division=font) |
 | Apple SD Gothic Neo, SF Pro, Segoe UI, 맑은 고딕 등 | 운영체제 글꼴. 이름만 지정하고 파일을 웹폰트로 배포하지 않는다 |
 
+네이버의 NanumSquareRound CSS는 굵기마다 글꼴 이름이 다르고 `font-weight`가 없다.
+그대로 연결하면 제목이 일반 굵기 파일을 가공한 가짜 굵은 글꼴로 표시된다. 그래서
+`FONT_FACE_SOURCES`에 굵기 300, 400, 700, 800을 선언하고 네이버 서버의 같은 파일을 쓴다.
+
 수정을 금지하는 글꼴(에스코어드림)과 원문으로 조건을 확인하지 못한 글꼴(Satoshi,
 Clash Display, G마켓 산스 등)은 넣지 않는다.
 

@@ -19,7 +19,7 @@
 | Gowun Dodum | SIL OFL 1.1 | 부드러운 고딕 | `font-gowun-dodum` | 설치 — warm-creator 승격 **기각**(2026-07-02): 단일 웨이트(400)라 제목 볼드 위계 손실 |
 | **NanumSquare Round** | OFL 계열(나눔) | 라운드+멀티웨이트 — warm-creator(Nunito) 정합 | `font-nanum-square-round` | ✅ recipe 지명 (P4 승격 2026-07-02). ⚠️ CSS 패밀리명은 공백 없는 **`NanumSquareRound`** (공백 표기는 미매칭 → serif 폴백, 실측) |
 | Nanum Myeongjo | SIL OFL 1.1 | 전통 명조 — retro 대안 | `font-nanum-myeongjo` | 설치 |
-| Paperlogy | SIL OFL 1.1 | 디스플레이/프레젠테이션 제목 — bold tier 제목 후보 | `font-paperlogy` | 설치 |
+| Paperlogy | SIL OFL 1.1 | 디스플레이/프레젠테이션 제목, bold tier 제목 후보 | `font-paperlogy` | 설치 |
 
 설치(macOS): `brew install --cask font-pretendard font-noto-serif-kr …` (표의 cask 열).
 검증: 브라우저에서 `document.fonts.check('16px Pretendard', '한글')`.
@@ -27,6 +27,21 @@
 - **지명 승격 절차**: "설치" 상태 폰트를 recipe `locales.ko`에 올릴 때는 해당
   recipe의 성격 정합을 육안 확인 후 골든(G-L2 계열) 갱신과 함께 반영한다.
 - OFL 공통 조건: 폰트 단독 판매 금지·동일 이름 재배포 금지 외에 상업 사용·수정·재배포 자유.
+
+### 스타일 판정이 인식하는 글꼴
+
+스타일 검사(`family`)는 [`src/font-families.ts`](../src/font-families.ts)의 이름으로
+고딕, 명조, 고정폭을 구분한다. 목록에는 이름과 라이선스만 있고 글꼴 파일은 없다.
+
+| 구분 | 라이선스 확인 위치 (2026-12-22) |
+|---|---|
+| Google Fonts 수록 글꼴 | [google/fonts](https://github.com/google/fonts)의 글꼴별 `METADATA.pb` |
+| SUIT, Pretendard, Wanted Sans, Spoqa Han Sans, Kakao Big Sans, Kakao Small Sans, Paperlogy, Geist | 제작사 GitHub 저장소의 라이선스 파일 (모두 OFL 1.1) |
+| NanumSquareRound, NanumBarunGothic | 네이버 나눔글꼴 OFL 고지, [공공누리 안내](https://www.kogl.or.kr/recommend/recommendDivView.do?recommendIdx=10431&division=font) |
+| Apple SD Gothic Neo, SF Pro, Segoe UI, 맑은 고딕 등 | 운영체제 글꼴. 이름만 지정하고 파일을 웹폰트로 배포하지 않는다 |
+
+수정을 금지하는 글꼴(에스코어드림)과 원문으로 조건을 확인하지 못한 글꼴(Satoshi,
+Clash Display, G마켓 산스 등)은 넣지 않는다.
 
 ## 2. 한글 조판 규칙 (레퍼런스 기반)
 

@@ -1,4 +1,4 @@
-import { leadingFamily } from "./style-checks.js";
+import { leadingFamily } from "./font-families.js";
 import type { LeafToken, TokenGroup, TokensDocument } from "./tokens-schema.js";
 import { isDimensionIntent } from "./tokens-schema.js";
 import { compatibleColor, type Range, type StylePack } from "./style-packs.js";

@@ -1,3 +1,4 @@
+import { firstFace, fontFamilyKey, leadingFamily } from "./font-families.js";
 import type { Range, StylePack } from "./style-packs.js";
 
 export interface StyleElement {
@@ -88,18 +89,6 @@ function matches(check: StyleCheck, value: Observation, width: number): boolean 
   return t.some(part => String(value).includes(part));
 }
 
-// Classify the declared first face only. Unknown faces need review.
-const firstFace = (stack: string) => stack.split(",")[0]!.trim().replace(/^["']|["']$/g, "").toLowerCase();
-
-export function leadingFamily(stack: string): string {
-  const name = firstFace(stack);
-  if (/^(mono|monospace|ui-monospace|menlo|monaco|consolas|courier( new)?|.*\bmono(space)?)$/.test(name)) return "monospace";
-  if (name === "sans-serif" || name === "ui-sans-serif") return "sans-serif";
-  if (/^(serif|ui-serif|georgia|cambria|times( new roman)?|merriweather|cormorant garamond|.*\bserif( .*)?)$/.test(name)) return "serif";
-  if (/^(system-ui|-apple-system|arial|helvetica( neue)?|inter|poppins|lexend|nunito|source sans 3|space grotesk|pretendard( variable)?|.*\bsans( .*)?)$/.test(name)) return "sans-serif";
-  return "unknown";
-}
-
 export function evaluateStyle(snapshot: StyleSnapshot, pack: Pick<StylePack, "checks">,
   options: { waivers?: Record<string, string>; mode?: "strict" | "advisory" } = {}) {
   const results = pack.checks.map((check): StyleResult => {
@@ -118,7 +107,7 @@ export function evaluateStyle(snapshot: StyleSnapshot, pack: Pick<StylePack, "ch
     for (const role of check.requiredRoles ?? []) {
       if (!snapshot.elements.some(e => e.role === role)) observed.push("missing role " + role);
     }
-    const sameFamily = !check.sameFamily || new Set(observed.map(value => firstFace(String(value)))).size === 1;
+    const sameFamily = !check.sameFamily || new Set(observed.map(value => fontFamilyKey(firstFace(String(value))))).size === 1;
     if (sameFamily && observed.every(value => matches(check, value, snapshot.viewport.width))) {
       return { id, status: "pass", observed };
     }

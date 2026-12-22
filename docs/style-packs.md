@@ -183,8 +183,11 @@ Each check names its principle, target roles, metric, operator and threshold.
 Ranges include both endpoints. Spread measures the largest minus smallest
 value within a group. Area ratio uses the largest and smallest width times
 height. Type ratio uses the first two named roles in order. Family checks classify
-the first declared face only. Unknown faces fail. Verify actual glyph rendering
-and font downloads separately. A missing target, insufficient comparison group
+the first declared face only, using the names in
+[font-families.ts](../src/font-families.ts). The catalog holds open-license web
+fonts and operating system faces. Names hashed by next/font (version 14 and
+earlier) and variable builds count as the original family. Unknown faces fail.
+Verify actual glyph rendering and font downloads separately. A missing target, insufficient comparison group
 or language mismatch yields `not_applicable`. When a check has observations,
 missing `requiredRoles` fail that check. Border checks test both extrema.
 Padding checks include all four sides. Review missing coverage before

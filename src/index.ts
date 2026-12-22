@@ -13,6 +13,7 @@ export * from "./brand-schema.js";
 export * from "./recipe-selection.js";
 export * from "./tokens-builder.js";
 export * from "./gate.js";
+export * from "./font-families.js";
 export * from "./font-sources.js";
 export * from "./edge-point.js";
 export * from "./motif.js";
